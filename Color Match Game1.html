@@ -1,0 +1,74 @@
+!DOCTYPE html>
+<html>
+<head>
+  <title>Color Match Game</title>
+  <style>
+    body {
+      background: #f2f2f2;
+      font-family: Arial;
+      text-align: center;
+    }
+
+    .game {
+      width: 300px;
+      margin: 80px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    .box {
+      width: 60px;
+      height: 60px;
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="game">
+  <h3 id="text">Click RED</h3>
+  <h4 id="score">Score: 0</h4>
+
+  <div class="box" style="background:red" onclick="check('red')"></div>
+  <div class="box" style="background:blue" onclick="check('blue')"></div>
+  <div class="box" style="background:green" onclick="check('green')"></div>
+
+  <div class="footer">
+    Created by Pranjali <br>
+    Code To Inspire Learning संस्थेमार्फत
+  </div>
+</div>
+
+<script>
+  var colors = ["red","blue","green"];
+  var target = "red";
+  var score = 0;
+
+  function check(color) {
+    if(color === target) {
+      score++;
+      alert("Correct 👍");
+    } else {
+      alert("Wrong ❌");
+    }
+
+    target = colors[Math.floor(Math.random()*3)];
+    document.getElementById("text").innerHTML = "Click " + target.toUpperCase();
+    document.getElementById("score").innerHTML = "Score: " + score;
+  }
+</script>
+
+</body>
+</html>
